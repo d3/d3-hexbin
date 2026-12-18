@@ -196,3 +196,13 @@ function xy(bins) {
     return {x: bin.x, y: bin.y};
   });
 }
+
+tape("hexbin assigns points near sloped edges to the closest center", function(test) {
+  var b = d3.hexbin().radius(1),
+      dx = Math.sqrt(3),
+      dy = 1.5,
+      bins = b([[0, 0], [dx / 2, dy], [0.42 * dx, 0.405 * dy], [0.42 * dx, 0.37 * dy]]);
+  test.deepEqual(bins[0][1], [0.42 * dx, 0.37 * dy]);
+  test.deepEqual(bins[1][1], [0.42 * dx, 0.405 * dy]);
+  test.end();
+});

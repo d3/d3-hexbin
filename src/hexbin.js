@@ -40,7 +40,8 @@ export default function() {
             pj2 = pj + (py < pj ? -1 : 1),
             px2 = px - pi2,
             py2 = py - pj2;
-        if (px1 * px1 + py1 * py1 > px2 * px2 + py2 * py2) pi = pi2 + (pj & 1 ? 1 : -1) / 2, pj = pj2;
+        // The squared spacings dx² and dy² are in a 4:3 ratio.
+        if (4 * px1 * px1 + 3 * py1 * py1 > 4 * px2 * px2 + 3 * py2 * py2) pi = pi2 + (pj & 1 ? 1 : -1) / 2, pj = pj2;
       }
 
       var id = pi + "-" + pj, bin = binsById[id];
