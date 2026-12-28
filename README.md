@@ -2,14 +2,26 @@
 
 Hexagonal binning is useful for aggregating data into a coarser representation for display. For example, rather than rendering a scatterplot of tens of thousands of points, bin the points into a few hundred hexagons to show the distribution. Hexbins can support a color encoding, area encoding, or both.
 
-[<img alt="Hexagonal Binning (Color)" src="https://raw.githubusercontent.com/d3/d3-hexbin/master/img/color.jpg" width="420" height="219">](https://bl.ocks.org/mbostock/4248145)[<img alt="Hexagonal Binning (Area)" src="https://raw.githubusercontent.com/d3/d3-hexbin/master/img/area.jpg" width="420" height="219">](https://bl.ocks.org/mbostock/4248146)[<img alt="Bivariate Hexbin Map" src="https://raw.githubusercontent.com/d3/d3-hexbin/master/img/bivariate.jpg" width="420" height="219">](https://bl.ocks.org/mbostock/4330486)[<img alt="Dynamic Hexbin" src="https://raw.githubusercontent.com/d3/d3-hexbin/master/img/dynamic.jpg" width="420" height="219">](https://bl.ocks.org/mbostock/7833311)
+[<img alt="Hexagonal Binning (Color)" src="https://raw.githubusercontent.com/d3/d3-hexbin/main/img/color.jpg" width="420" height="219">](https://bl.ocks.org/mbostock/4248145)[<img alt="Hexagonal Binning (Area)" src="https://raw.githubusercontent.com/d3/d3-hexbin/main/img/area.jpg" width="420" height="219">](https://bl.ocks.org/mbostock/4248146)[<img alt="Bivariate Hexbin Map" src="https://raw.githubusercontent.com/d3/d3-hexbin/main/img/bivariate.jpg" width="420" height="219">](https://bl.ocks.org/mbostock/4330486)[<img alt="Dynamic Hexbin" src="https://raw.githubusercontent.com/d3/d3-hexbin/main/img/dynamic.jpg" width="420" height="219">](https://bl.ocks.org/mbostock/7833311)
 
 ## Installing
 
-If you use NPM, `npm install d3-hexbin`. Otherwise, download the [latest release](https://github.com/d3/d3-hexbin/releases/latest). You can also load directly from [d3js.org](https://d3js.org), either as a [standalone library](https://d3js.org/d3-hexbin.v0.2.min.js). AMD, CommonJS, and vanilla environments are supported. In vanilla, a `d3_hexbin` global is exported:
+If you use npm, `npm install d3-hexbin`. You can also download the [latest release on GitHub](https://github.com/d3/d3-hexbin/releases/latest). For vanilla HTML in modern browsers, import d3-hexbin from esm.sh:
 
 ```html
-<script src="https://d3js.org/d3-hexbin.v1.min.js"></script>
+<script type="module">
+
+import {hexbin} from "https://esm.sh/d3-hexbin@1";
+
+const bin = hexbin();
+
+</script>
+```
+
+For legacy environments, you can load d3-hexbin’s UMD bundle from an npm-based CDN such as jsDelivr; a `d3` global is exported:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/d3-hexbin@1"></script>
 <script>
 
 const hexbin = d3.hexbin();
@@ -138,7 +150,7 @@ hexbin.extent([[0, 0], [width, height]]);
 hexbin.size([width, height]);
 ```
 
-<a href="#hexbin_context" name="hexbin_context">#</a> <i>hexbin</i>.<b>context</b>([<i>context</i>]) [<>](https://github.com/d3/d3-hexbin/blob/master/src/hexbin.js "Source")
+<a href="#hexbin_context" name="hexbin_context">#</a> <i>hexbin</i>.<b>context</b>([<i>context</i>]) [<>](https://github.com/d3/d3-hexbin/blob/main/src/hexbin.js "Source")
 
 If *context* is specified, sets the current render context and returns the hexbin. If the *context* is null, hexbin.mesh and hexbin.hexagon will return SVG path strings; if the context is non-null, hexbin.mesh and hexbin.hexagon will instead call methods on the specified context to render geometry. The context must implement the following subset of the [CanvasRenderingContext2D API](https://www.w3.org/TR/2dcontext/#canvasrenderingcontext2d):
 
@@ -148,6 +160,6 @@ If *context* is specified, sets the current render context and returns the hexbi
 If a *context* is not specified, returns the current render context which defaults to null.
 
 
-<a href="#hexbin_bin" name="hexbin_bin">#</a> <i>hexbin</i>.<b>bin</b>(<i>point</i>) [<>](https://github.com/d3/d3-hexbin/blob/master/src/hexbin.js "Source")
+<a href="#hexbin_bin" name="hexbin_bin">#</a> <i>hexbin</i>.<b>bin</b>(<i>point</i>) [<>](https://github.com/d3/d3-hexbin/blob/main/src/hexbin.js "Source")
 
 Returns the bin that would contain the point if we added it. If there is no such bin, returns an empty array with properties *x* and *y*. That bin is not guaranteed to keep in sync with data additions and removals, or changes of parameters such as radius, angle and translate.

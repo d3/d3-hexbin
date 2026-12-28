@@ -15,30 +15,44 @@
     "name": "Mike Bostock",
     "url": "http://bost.ocks.org/mike"
   },
-  "main": "dist/d3-hexbin.js",
-  "unpkg": "dist/d3-hexbin.min.js",
+  "type": "module",
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.mjs"
+  ],
+  "module": "dist/d3-hexbin.mjs",
+  "main": "dist/d3-hexbin.mjs",
   "jsdelivr": "dist/d3-hexbin.min.js",
-  "module": "src/index.js",
+  "unpkg": "dist/d3-hexbin.min.js",
+  "exports": {
+    "umd": "./dist/d3-hexbin.min.js",
+    "default": "./dist/d3-hexbin.mjs"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/d3/d3-hexbin.git"
   },
-  "files": [
-    "dist/**/*.js",
-    "src/**/*.js"
-  ],
-  "scripts": {
-    "pretest": "rollup -c",
-    "test": "tape 'test/**/*-test.js' && eslint src test",
-    "prepublishOnly": "rm -rf dist && yarn test && mkdir -p test/output && test/compare-images",
-    "postpublish": "git push && git push --tags && cd ../d3.github.com && git pull && cp ../${npm_package_name}/dist/${npm_package_name}.js ${npm_package_name}.v${npm_package_version%%.*}.js && cp ../${npm_package_name}/dist/${npm_package_name}.min.js ${npm_package_name}.v${npm_package_version%%.*}.min.js && git add ${npm_package_name}.v${npm_package_version%%.*}.js ${npm_package_name}.v${npm_package_version%%.*}.min.js && git commit -m \"${npm_package_name} ${npm_package_version}\" && git push && cd - && zip -j dist/${npm_package_name}.zip -- LICENSE README.md dist/${npm_package_name}.js dist/${npm_package_name}.min.js"
-  },
   "sideEffects": false,
   "devDependencies": {
-    "canvas": "1 - 2",
-    "eslint": "6",
-    "rollup": "1",
-    "rollup-plugin-terser": "5",
-    "tape": "4"
+    "@eslint/js": "^10.0.1",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-terser": "^1.0.2",
+    "canvas": "^3.2.3",
+    "eslint": "^10.14.0",
+    "globals": "^17.14.0",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "rollup": "^4.67.4",
+    "vitest": "^5.1.0"
+  },
+  "scripts": {
+    "test": "vitest",
+    "lint": "eslint",
+    "prepublishOnly": "rm -rf dist && rollup -c"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "canvas"
+    ]
   }
 }
