@@ -34,6 +34,15 @@ tape("hexbin(points) bins the specified points into hexagonal bins", function(te
   test.end();
 });
 
+tape("hexbin(points) assigns each point to the closest bin center", function(test) {
+  var bins = d3.hexbin()([[0.1, 0.9], [2.5, 0.6]]);
+  test.deepEqual(xy(bins), [
+    {x: 0, y: 0},
+    {x: 2.598076211353316, y: 1.5}
+  ]);
+  test.end();
+});
+
 tape("hexbin(points) accepts iterators", function(test) {
   var bin = d3.hexbin(),
     a = [0, 0], b = [0, 1],

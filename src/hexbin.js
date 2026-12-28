@@ -56,16 +56,11 @@ export default function() {
     px = u[0];
     py = u[1];
     var pj = Math.round(py = py / dy),
-        pi = Math.round(px = px / dx - (pj & 1) / 2),
-        py1 = py - pj;
+        pi = Math.round(px = px / dx - (pj & 1) / 2);
 
-    if (Math.abs(py1) * 3 > 1) {
-      var px1 = px - pi,
-          pi2 = pi + (px < pi ? -1 : 1) / 2,
-          pj2 = pj + (py < pj ? -1 : 1),
-          px2 = px - pi2,
-          py2 = py - pj2;
-      if (px1 * px1 + py1 * py1 > px2 * px2 + py2 * py2) pi = pi2 + (pj & 1 ? 1 : -1) / 2, pj = pj2;
+    if (Math.abs(px - pi) * 2 + Math.abs(py - pj) * 3 > 2) {
+      pi += ((px < pi ? -1 : 1) + (pj & 1 ? 1 : -1)) / 2;
+      pj += py < pj ? -1 : 1;
     }
     return [pi, pj];
   }
